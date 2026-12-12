@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>TV Sudoku</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #10131a; color: #eef1fb;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    overflow: hidden;
+  }
+  body { display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
+  #app { display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: horizontal; -webkit-flex-direction: row; flex-direction: row;
+    width: 100%; height: 100%; padding: 3vmin;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
+  .panel { background: #1b2030; border-radius: 1.2vmin; padding: 2vmin;
+    -webkit-box-shadow: 0 0 0 1px #000 inset; box-shadow: 0 0 0 1px #000 inset; }
+  #left { display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    margin-right: 3vmin; }
+  h1 { font-size: 3.2vmin; margin: 0 0 1vmin 0; letter-spacing: .3vmin; font-weight: 600;
+    color: #4fa3ff; }
+  #board { width: 68vmin; height: 68vmin; background: #8fa3d6; border: .6vmin solid #8fa3d6;
+    border-radius: .8vmin; margin-bottom: 2vmin; }
+  .brow { display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: horizontal; -webkit-flex-direction: row; flex-direction: row;
+    width: 100%; height: 11.111%; }
+  .cell { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+    background: #1b2030; font-size: 4vmin; font-weight: 600; cursor: pointer; color: #ffffff;
+    -webkit-user-select: none; -moz-user-select: none; user-select: none;
+    margin: 0.15vmin; }
+  .cell.given { color: #aeb8d6; cursor: default; }
+  .cell.sel { background: #2a3a63; }
+  .cell.peer { background: #1f2740; }
+  .cell.bad { color: #ff5a5a; }
+  .cell.br { border-right: .5vmin solid #8fa3d6; }
+  .cell.bb { border-bottom: .5vmin solid #8fa3d6; }
+  #right { display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+    width: 24vmin; }
+  #status { font-size: 2vmin; color: #4fa3ff; min-height: 3vmin; text-align: center; margin: 1.5vmin 0; }
+  #timer { font-size: 2.3vmin; text-align: center; color: #aeb8d6; margin-bottom: 1.5vmin; }
+  .row3 { display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: horizontal; -webkit-flex-direction: row; flex-direction: row;
+    margin-bottom: 1vmin; }
+  .row3 .cellbtn { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; margin: 0.5vmin; }
+  button { font-size: 2.8vmin; font-weight: 600; padding: 1.4vmin 0; border: none;
+    border-radius: 1vmin; background: #232a40; color: #eef1fb; cursor: pointer; width: 100%; }
+  button:hover, button:focus { background: #2d3657; outline: .3vmin solid #4fa3ff; }
+  #numpad { margin-bottom: 1vmin; }
+  #erasebtn { background: #2f7fe0; margin-top: 0.5vmin; }
+  #diff { display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: horizontal; -webkit-flex-direction: row; flex-direction: row;
+    margin-bottom: 1.5vmin; }
+  #diff .cellbtn { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; margin: 0 0.5vmin; }
+  #diff button { font-size: 1.8vmin; padding: 1.2vmin 0; }
+  #diff button.active { background: #2f7fe0; }
+  #newgamebtn, #checkbtn { margin-bottom: 1vmin; }
+  #win { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.75);
+    display: none; -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+    font-size: 4.5vmin; color: #38c172; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="left" class="panel">
+    <h1>SUDOKU</h1>
+    <div id="board"></div>
+    <div id="timer">00:00</div>
+    <div id="status">&nbsp;</div>
+  </div>
+  <div id="right" class="panel">
+    <div id="diff">
+      <div class="cellbtn"><button data-d="36" class="active">Kolay</button></div>
+      <div class="cellbtn"><button data-d="46">Orta</button></div>
+      <div class="cellbtn"><button data-d="54">Zor</button></div>
+    </div>
+    <div id="numpad"></div>
+    <button id="newgamebtn">Yeni Oyun</button>
+    <button id="checkbtn">Kontrol Et</button>
+  </div>
+</div>
+<div id="win">Tebrikler, bitirdin!</div>
+<script>
+(function () {
+  "use strict";
+
+  function emptyGrid() {
+    var g = [];
+    for (var i = 0; i < 9; i++) {
+      var row = [];
+      for (var j = 0; j < 9; j++) row.push(0);
+      g.push(row);
+    }
+    return g;
+  }
+
+  function cloneGrid(g) {
+    var out = [];
+    for (var i = 0; i < 9; i++) out.push(g[i].slice());
+    return out;
+  }
+
+  function shuffledNums() {
+    var arr = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function shuffledIdx() {
+    var arr = [];
+    for (var i = 0; i < 81; i++) arr.push(i);
+    for (var i2 = arr.length - 1; i2 > 0; i2--) {
+      var j = Math.floor(Math.random() * (i2 + 1));
+      var tmp = arr[i2]; arr[i2] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function canPlace(g, r, c, v) {
+    for (var i = 0; i < 9; i++) {
+      if (g[r][i] === v || g[i][c] === v) return false;
+    }
+    var br = r - (r % 3), bc = c - (c % 3);
+    for (var i2 = 0; i2 < 3; i2++) {
+      for (var j = 0; j < 3; j++) {
+        if (g[br + i2][bc + j] === v) return false;
+      }
+    }
+    return true;
+  }
+
+  function fillGrid(g) {
+    for (var pos = 0; pos < 81; pos++) {
+      var r = Math.floor(pos / 9), c = pos % 9;
+      if (g[r][c] !== 0) continue;
+      var nums = shuffledNums();
+      for (var k = 0; k < nums.length; k++) {
+        var v = nums[k];
+        if (canPlace(g, r, c, v)) {
+          g[r][c] = v;
+          if (fillGrid(g)) return true;
+          g[r][c] = 0;
+        }
+      }
+      return false;
+    }
+    return true;
+  }
+
+  function countSolutions(g, limit) {
+    var count = 0;
+    function solve() {
+      if (count >= limit) return;
+      for (var pos = 0; pos < 81; pos++) {
+        var r = Math.floor(pos / 9), c = pos % 9;
+        if (g[r][c] === 0) {
+          for (var v = 1; v <= 9; v++) {
+            if (canPlace(g, r, c, v)) {
+              g[r][c] = v;
+              solve();
+              g[r][c] = 0;
+              if (count >= limit) return;
+            }
+          }
+          return;
+        }
+      }
+      count++;
+    }
+    solve();
+    return count;
+  }
+
+  function makePuzzle(removeCount) {
+    var solution = emptyGrid();
+    fillGrid(solution);
+    var puzzle = cloneGrid(solution);
+    var cells = shuffledIdx();
+    var removed = 0;
+    for (var k = 0; k < cells.length; k++) {
+      if (removed >= removeCount) break;
+      var idx = cells[k];
+      var r = Math.floor(idx / 9), c = idx % 9;
+      var backup = puzzle[r][c];
+      puzzle[r][c] = 0;
+      var copy = cloneGrid(puzzle);
+      if (countSolutions(copy, 2) === 1) {
+        removed++;
+      } else {
+        puzzle[r][c] = backup;
+      }
+    }
+    return { puzzle: puzzle, solution: solution };
+  }
+
+  var boardEl = document.getElementById("board");
+  var statusEl = document.getElementById("status");
+  var timerEl = document.getElementById("timer");
+  var numpadEl = document.getElementById("numpad");
+  var winEl = document.getElementById("win");
+
+  var solution, given, userGrid, selected = null, timerSec = 0, timerHandle = null, removeCount = 36;
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : "" + n;
+  }
+
+  function startTimer() {
+    clearInterval(timerHandle);
+    timerSec = 0;
+    timerHandle = setInterval(function () {
+      timerSec++;
+      timerEl.textContent = pad2(Math.floor(timerSec / 60)) + ":" + pad2(timerSec % 60);
+    }, 1000);
+  }
+
+  function newGame() {
+    statusEl.textContent = "Uretiliyor...";
+    setTimeout(function () {
+      var res = makePuzzle(removeCount);
+      solution = res.solution;
+      given = cloneGrid(res.puzzle);
+      userGrid = cloneGrid(res.puzzle);
+      selected = null;
+      statusEl.textContent = "";
+      winEl.style.display = "none";
+      render();
+      startTimer();
+    }, 10);
+  }
+
+  function onCellClick(r, c) {
+    return function () {
+      selected = { r: r, c: c };
+      render();
+    };
+  }
+
+  function render() {
+    boardEl.innerHTML = "";
+    for (var r = 0; r < 9; r++) {
+      var rowEl = document.createElement("div");
+      rowEl.className = "brow";
+      for (var c = 0; c < 9; c++) {
+        var div = document.createElement("div");
+        var cls = "cell";
+        if (c % 3 === 2 && c !== 8) cls += " br";
+        if (r % 3 === 2 && r !== 8) cls += " bb";
+        var v = userGrid[r][c];
+        var isGiven = given[r][c] !== 0;
+        if (isGiven) cls += " given";
+        if (selected && selected.r === r && selected.c === c) {
+          cls += " sel";
+        } else if (selected && (selected.r === r || selected.c === c ||
+            (Math.floor(selected.r / 3) === Math.floor(r / 3) && Math.floor(selected.c / 3) === Math.floor(c / 3)))) {
+          cls += " peer";
+        }
+        if (v !== 0 && !isGiven && solution[r][c] !== v) cls += " bad";
+        div.className = cls;
+        if (v !== 0) div.textContent = "" + v;
+        div.addEventListener("click", onCellClick(r, c));
+        rowEl.appendChild(div);
+      }
+      boardEl.appendChild(rowEl);
+    }
+  }
+
+  function placeNumber(v) {
+    if (!selected) return;
+    var r = selected.r, c = selected.c;
+    if (given[r][c] !== 0) return;
+    userGrid[r][c] = v;
+    render();
+    checkWin();
+  }
+
+  function erase() {
+    if (!selected) return;
+    var r = selected.r, c = selected.c;
+    if (given[r][c] !== 0) return;
+    userGrid[r][c] = 0;
+    render();
+  }
+
+  function checkWin() {
+    for (var r = 0; r < 9; r++) {
+      for (var c = 0; c < 9; c++) {
+        if (userGrid[r][c] !== solution[r][c]) return;
+      }
+    }
+    clearInterval(timerHandle);
+    winEl.style.display = "-webkit-box";
+    winEl.style.display = "-webkit-flex";
+    winEl.style.display = "flex";
+  }
+
+  function checkNow() {
+    var mistakes = 0;
+    for (var r = 0; r < 9; r++) {
+      for (var c = 0; c < 9; c++) {
+        if (userGrid[r][c] !== 0 && userGrid[r][c] !== solution[r][c]) mistakes++;
+      }
+    }
+    statusEl.textContent = mistakes === 0 ? "Simdiye kadar dogru!" : (mistakes + " hata var");
+  }
+
+  function makeNumBtn(v) {
+    return function () { placeNumber(v); };
+  }
+
+  for (var vv = 1; vv <= 9; vv++) {
+    var wrap, btn;
+    if (vv === 1 || vv === 4 || vv === 7) {
+      wrap = document.createElement("div");
+      wrap.className = "row3";
+      numpadEl.appendChild(wrap);
+    }
+    wrap = numpadEl.lastChild;
+    var cellWrap = document.createElement("div");
+    cellWrap.className = "cellbtn";
+    btn = document.createElement("button");
+    btn.textContent = "" + vv;
+    btn.addEventListener("click", makeNumBtn(vv));
+    cellWrap.appendChild(btn);
+    wrap.appendChild(cellWrap);
+  }
+
+  var eraseBtn = document.createElement("button");
+  eraseBtn.id = "erasebtn";
+  eraseBtn.textContent = "Sil";
+  eraseBtn.addEventListener("click", erase);
+  numpadEl.appendChild(eraseBtn);
+
+  document.getElementById("newgamebtn").addEventListener("click", newGame);
+  document.getElementById("checkbtn").addEventListener("click", checkNow);
+
+  var diffButtons = document.querySelectorAll("#diff button");
+  function makeDiffHandler(btn, amount) {
+    return function () {
+      for (var i = 0; i < diffButtons.length; i++) {
+        diffButtons[i].className = diffButtons[i].className.replace(" active", "").replace("active", "");
+      }
+      btn.className = btn.className + " active";
+      removeCount = amount;
+      newGame();
+    };
+  }
+  for (var di = 0; di < diffButtons.length; di++) {
+    var dbtn = diffButtons[di];
+    var amount = parseInt(dbtn.getAttribute("data-d"), 10);
+    dbtn.addEventListener("click", makeDiffHandler(dbtn, amount));
+  }
+
+  document.addEventListener("keydown", function (e) {
+    var key = e.key || "";
+    if (!selected && key.indexOf("Arrow") === 0) {
+      selected = { r: 0, c: 0 };
+      render();
+      return;
+    }
+    if (!selected) return;
+    var r = selected.r, c = selected.c;
+    if (key === "ArrowUp") { r = (r + 8) % 9; selected = { r: r, c: c }; render(); }
+    else if (key === "ArrowDown") { r = (r + 1) % 9; selected = { r: r, c: c }; render(); }
+    else if (key === "ArrowLeft") { c = (c + 8) % 9; selected = { r: r, c: c }; render(); }
+    else if (key === "ArrowRight") { c = (c + 1) % 9; selected = { r: r, c: c }; render(); }
+    else if (key >= "1" && key <= "9") { placeNumber(parseInt(key, 10)); }
+    else if (key === "0" || key === "Backspace" || key === "Delete") { erase(); }
+  });
+
+  newGame();
+})();
+</script>
+</body>
+</html>

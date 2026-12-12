@@ -1,0 +1,4 @@
+dist/
+*.ipk
+*.manifest.json
+.DS_Store

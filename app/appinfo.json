@@ -1,0 +1,13 @@
+{
+  "id": "com.okano.sudoku",
+  "version": "1.0.1",
+  "vendor": "okano",
+  "type": "web",
+  "main": "index.html",
+  "title": "Sudoku",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "iconColor": "#10131a",
+  "uiRevision": "2",
+  "resolution": "1920x1080"
+}
