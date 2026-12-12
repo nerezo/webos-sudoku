@@ -27,7 +27,7 @@
     margin-right: 3vmin; }
   h1 { font-size: 3.2vmin; margin: 0 0 1vmin 0; letter-spacing: .3vmin; font-weight: 600;
     color: #4fa3ff; }
-  #board { width: 68vmin; height: 68vmin; background: #8fa3d6; border: .6vmin solid #8fa3d6;
+  #board { width: 64vmin; height: 64vmin; background: #8fa3d6; border: .6vmin solid #8fa3d6;
     border-radius: .8vmin; margin-bottom: 2vmin; }
   .brow { display: -webkit-box; display: -webkit-flex; display: flex;
     -webkit-box-orient: horizontal; -webkit-flex-direction: row; flex-direction: row;
@@ -47,9 +47,9 @@
   .cell.bb { border-bottom: .5vmin solid #8fa3d6; }
   #right { display: -webkit-box; display: -webkit-flex; display: flex;
     -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
-    width: 24vmin; }
-  #status { font-size: 2vmin; color: #4fa3ff; min-height: 3vmin; text-align: center; margin: 1.5vmin 0; }
-  #timer { font-size: 2.3vmin; text-align: center; color: #aeb8d6; margin-bottom: 1.5vmin; }
+    width: 26vmin; }
+  #status { font-size: 2vmin; color: #4fa3ff; min-height: 3vmin; text-align: center; margin: 1vmin 0; }
+  #timer { font-size: 2.3vmin; text-align: center; color: #aeb8d6; margin-bottom: 1vmin; }
   .row3 { display: -webkit-box; display: -webkit-flex; display: flex;
     -webkit-box-orient: horizontal; -webkit-flex-direction: row; flex-direction: row;
     margin-bottom: 1vmin; }
@@ -59,17 +59,95 @@
   button:hover, button:focus { background: #2d3657; outline: .3vmin solid #4fa3ff; }
   #numpad { margin-bottom: 1vmin; }
   #erasebtn { background: #2f7fe0; margin-top: 0.5vmin; }
-  #diff { display: -webkit-box; display: -webkit-flex; display: flex;
+  #diff, #langrow { display: -webkit-box; display: -webkit-flex; display: flex;
     -webkit-box-orient: horizontal; -webkit-flex-direction: row; flex-direction: row;
-    margin-bottom: 1.5vmin; }
-  #diff .cellbtn { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; margin: 0 0.5vmin; }
+    margin-bottom: 1vmin; }
+  #diff .cellbtn, #langrow .cellbtn { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; margin: 0 0.4vmin; }
   #diff button { font-size: 1.8vmin; padding: 1.2vmin 0; }
   #diff button.active { background: #2f7fe0; }
+  #langrow button { font-size: 1.5vmin; padding: 1vmin 0; }
+  #langrow button.active { background: #2f7fe0; }
+  #themerow { display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: horizontal; -webkit-flex-direction: row; flex-direction: row;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+    margin-bottom: 1.2vmin; }
+  .swatch { width: 3.4vmin; height: 3.4vmin; border-radius: 50%; border: none;
+    margin: 0 0.6vmin; padding: 0; font-size: 1.8vmin; font-weight: 700; color: #ffffff;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+    cursor: pointer; }
   #newgamebtn, #checkbtn { margin-bottom: 1vmin; }
   #win { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.75);
-    display: none; -webkit-box-align: center; -webkit-align-items: center; align-items: center;
-    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
-    font-size: 4.5vmin; color: #38c172; font-weight: 700; }
+    display: none; -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
+  #winmsg { font-size: 4.2vmin; color: #38c172; font-weight: 700; margin-bottom: 3vmin; text-align: center; }
+  #winclose { width: 24vmin; font-size: 2.4vmin; background: #2f7fe0; }
+
+  body.theme-forest, body.theme-forest #app { background: #0e1a12; color: #eafaf0; }
+  body.theme-forest .panel { background: #15271c; }
+  body.theme-forest h1, body.theme-forest #status { color: #4ade80; }
+  body.theme-forest #board { background: #6fae8a; border-color: #6fae8a; }
+  body.theme-forest .cell { background: #15271c; }
+  body.theme-forest .cell.given { color: #a9c9b4; }
+  body.theme-forest .cell.sel { background: #1f3d2a; }
+  body.theme-forest .cell.peer { background: #16291e; }
+  body.theme-forest .cell.bad { color: #ff6b6b; }
+  body.theme-forest .cell.br { border-right-color: #6fae8a; }
+  body.theme-forest .cell.bb { border-bottom-color: #6fae8a; }
+  body.theme-forest #timer { color: #a9c9b4; }
+  body.theme-forest button { background: #1c3326; }
+  body.theme-forest button:hover, body.theme-forest button:focus { background: #234030; outline-color: #4ade80; }
+  body.theme-forest #diff button.active, body.theme-forest #langrow button.active, body.theme-forest #erasebtn { background: #2f8f5c; }
+
+  body.theme-plum, body.theme-plum #app { background: #180f1f; color: #f5eefc; }
+  body.theme-plum .panel { background: #241530; }
+  body.theme-plum h1, body.theme-plum #status { color: #c084fc; }
+  body.theme-plum #board { background: #a98fd6; border-color: #a98fd6; }
+  body.theme-plum .cell { background: #241530; }
+  body.theme-plum .cell.given { color: #c9b8da; }
+  body.theme-plum .cell.sel { background: #3a2350; }
+  body.theme-plum .cell.peer { background: #2a1a3d; }
+  body.theme-plum .cell.bad { color: #ff7a93; }
+  body.theme-plum .cell.br { border-right-color: #a98fd6; }
+  body.theme-plum .cell.bb { border-bottom-color: #a98fd6; }
+  body.theme-plum #timer { color: #c9b8da; }
+  body.theme-plum button { background: #2e1c3d; }
+  body.theme-plum button:hover, body.theme-plum button:focus { background: #3a2550; outline-color: #c084fc; }
+  body.theme-plum #diff button.active, body.theme-plum #langrow button.active, body.theme-plum #erasebtn { background: #8b5cf6; }
+
+  body.theme-crimson, body.theme-crimson #app { background: #1a0f10; color: #fdeef0; }
+  body.theme-crimson .panel { background: #2a1518; }
+  body.theme-crimson h1, body.theme-crimson #status { color: #fb7185; }
+  body.theme-crimson #board { background: #cf8a93; border-color: #cf8a93; }
+  body.theme-crimson .cell { background: #2a1518; }
+  body.theme-crimson .cell.given { color: #d9b0b5; }
+  body.theme-crimson .cell.sel { background: #4a1e24; }
+  body.theme-crimson .cell.peer { background: #351a1d; }
+  body.theme-crimson .cell.bad { color: #ffb020; }
+  body.theme-crimson .cell.br { border-right-color: #cf8a93; }
+  body.theme-crimson .cell.bb { border-bottom-color: #cf8a93; }
+  body.theme-crimson #timer { color: #d9b0b5; }
+  body.theme-crimson button { background: #3a1c20; }
+  body.theme-crimson button:hover, body.theme-crimson button:focus { background: #472328; outline-color: #fb7185; }
+  body.theme-crimson #diff button.active, body.theme-crimson #langrow button.active, body.theme-crimson #erasebtn { background: #e11d48; }
+
+  body.theme-paper, body.theme-paper #app { background: #f3f1ea; color: #111827; }
+  body.theme-paper .panel { background: #ffffff; }
+  body.theme-paper h1, body.theme-paper #status { color: #2563eb; }
+  body.theme-paper #board { background: #94a3c7; border-color: #94a3c7; }
+  body.theme-paper .cell { background: #ffffff; color: #111827; }
+  body.theme-paper .cell.given { color: #475569; }
+  body.theme-paper .cell.sel { background: #dbe6ff; }
+  body.theme-paper .cell.peer { background: #eef1f8; }
+  body.theme-paper .cell.bad { color: #dc2626; }
+  body.theme-paper .cell.br { border-right-color: #94a3c7; }
+  body.theme-paper .cell.bb { border-bottom-color: #94a3c7; }
+  body.theme-paper #timer { color: #475569; }
+  body.theme-paper button { background: #e6e8f0; color: #111827; }
+  body.theme-paper button:hover, body.theme-paper button:focus { background: #d7dbe8; outline-color: #2563eb; }
+  body.theme-paper #diff button.active, body.theme-paper #langrow button.active, body.theme-paper #erasebtn { background: #2563eb; color: #ffffff; }
 </style>
 </head>
 <body>
@@ -81,20 +159,104 @@
     <div id="status">&nbsp;</div>
   </div>
   <div id="right" class="panel">
+    <div id="langrow"></div>
+    <div id="themerow"></div>
     <div id="diff">
-      <div class="cellbtn"><button data-d="36" class="active">Kolay</button></div>
-      <div class="cellbtn"><button data-d="46">Orta</button></div>
-      <div class="cellbtn"><button data-d="54">Zor</button></div>
+      <div class="cellbtn"><button data-d="36" class="active" data-i18n="easy"></button></div>
+      <div class="cellbtn"><button data-d="46" data-i18n="medium"></button></div>
+      <div class="cellbtn"><button data-d="54" data-i18n="hard"></button></div>
     </div>
     <div id="numpad"></div>
-    <button id="newgamebtn">Yeni Oyun</button>
-    <button id="checkbtn">Kontrol Et</button>
+    <button id="newgamebtn" data-i18n="newGame"></button>
+    <button id="checkbtn" data-i18n="check"></button>
   </div>
 </div>
-<div id="win">Tebrikler, bitirdin!</div>
+<div id="win">
+  <div id="winmsg" data-i18n="win"></div>
+  <button id="winclose" data-i18n="close"></button>
+</div>
 <script>
 (function () {
   "use strict";
+
+  var STRINGS = {
+    tr: { easy: "Kolay", medium: "Orta", hard: "Zor", newGame: "Yeni Oyun", check: "Kontrol Et",
+      erase: "Sil", generating: "Üretiliyor...", correct: "Şimdiye kadar doğru!",
+      mistakes: function (n) { return n + " hata var"; },
+      win: "Tebrikler, bitirdin!", close: "Kapat" },
+    en: { easy: "Easy", medium: "Medium", hard: "Hard", newGame: "New Game", check: "Check",
+      erase: "Erase", generating: "Generating...", correct: "Correct so far!",
+      mistakes: function (n) { return n + " mistake" + (n === 1 ? "" : "s"); },
+      win: "Congratulations, you solved it!", close: "Close" },
+    de: { easy: "Leicht", medium: "Mittel", hard: "Schwer", newGame: "Neues Spiel", check: "Prüfen",
+      erase: "Löschen", generating: "Erzeuge...", correct: "Bisher richtig!",
+      mistakes: function (n) { return n + " Fehler"; },
+      win: "Glückwunsch, gelöst!", close: "Schließen" },
+    fr: { easy: "Facile", medium: "Moyen", hard: "Difficile", newGame: "Nouvelle partie", check: "Vérifier",
+      erase: "Effacer", generating: "Génération...", correct: "Correct jusqu'ici !",
+      mistakes: function (n) { return n + " erreur" + (n === 1 ? "" : "s"); },
+      win: "Félicitations, terminé !", close: "Fermer" },
+    es: { easy: "Fácil", medium: "Medio", hard: "Difícil", newGame: "Nuevo juego", check: "Comprobar",
+      erase: "Borrar", generating: "Generando...", correct: "¡Correcto hasta ahora!",
+      mistakes: function (n) { return n + " error" + (n === 1 ? "" : "es"); },
+      win: "¡Felicidades, lo resolviste!", close: "Cerrar" }
+  };
+  var LANGS = ["tr", "en", "de", "fr", "es"];
+  var THEMES = [
+    { id: "navy", color: "#4fa3ff" },
+    { id: "forest", color: "#4ade80" },
+    { id: "plum", color: "#c084fc" },
+    { id: "crimson", color: "#fb7185" },
+    { id: "paper", color: "#2563eb" }
+  ];
+
+  function readStored(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function writeStored(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (e) { /* ignore */ }
+  }
+
+  var currentLang = readStored("sudokuLang") || "tr";
+  if (!STRINGS[currentLang]) currentLang = "tr";
+  var currentTheme = readStored("sudokuTheme") || "navy";
+
+  function t(key) {
+    return STRINGS[currentLang][key];
+  }
+
+  function applyTranslations() {
+    var els = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < els.length; i++) {
+      var key = els[i].getAttribute("data-i18n");
+      els[i].textContent = t(key);
+    }
+  }
+
+  function applyTheme(themeId) {
+    currentTheme = themeId;
+    writeStored("sudokuTheme", themeId);
+    document.body.className = themeId === "navy" ? "" : "theme-" + themeId;
+    for (var i = 0; i < THEMES.length; i++) {
+      var sw = document.getElementById("swatch-" + THEMES[i].id);
+      if (sw) sw.textContent = THEMES[i].id === themeId ? "✓" : "";
+    }
+  }
+
+  function applyLang(lang) {
+    currentLang = lang;
+    writeStored("sudokuLang", lang);
+    applyTranslations();
+    for (var i = 0; i < LANGS.length; i++) {
+      var b = document.getElementById("lang-" + LANGS[i]);
+      if (b) {
+        b.className = b.className.replace(" active", "").replace("active", "");
+        if (LANGS[i] === lang) b.className += " active";
+      }
+    }
+    if (gameFinished) updateWinText();
+    else if (lastCheckMistakes !== null) renderStatus();
+  }
 
   function emptyGrid() {
     var g = [];
@@ -213,8 +375,12 @@
   var timerEl = document.getElementById("timer");
   var numpadEl = document.getElementById("numpad");
   var winEl = document.getElementById("win");
+  var langrowEl = document.getElementById("langrow");
+  var themerowEl = document.getElementById("themerow");
 
   var solution, given, userGrid, selected = null, timerSec = 0, timerHandle = null, removeCount = 36;
+  var gameFinished = false;
+  var lastCheckMistakes = null;
 
   function pad2(n) {
     return n < 10 ? "0" + n : "" + n;
@@ -229,8 +395,19 @@
     }, 1000);
   }
 
+  function renderStatus() {
+    if (lastCheckMistakes === null) return;
+    statusEl.textContent = lastCheckMistakes === 0 ? t("correct") : t("mistakes")(lastCheckMistakes);
+  }
+
+  function updateWinText() {
+    document.getElementById("winmsg").textContent = t("win");
+  }
+
   function newGame() {
-    statusEl.textContent = "Uretiliyor...";
+    lastCheckMistakes = null;
+    gameFinished = false;
+    statusEl.textContent = t("generating");
     setTimeout(function () {
       var res = makePuzzle(removeCount);
       solution = res.solution;
@@ -281,7 +458,7 @@
   }
 
   function placeNumber(v) {
-    if (!selected) return;
+    if (!selected || gameFinished) return;
     var r = selected.r, c = selected.c;
     if (given[r][c] !== 0) return;
     userGrid[r][c] = v;
@@ -290,7 +467,7 @@
   }
 
   function erase() {
-    if (!selected) return;
+    if (!selected || gameFinished) return;
     var r = selected.r, c = selected.c;
     if (given[r][c] !== 0) return;
     userGrid[r][c] = 0;
@@ -304,9 +481,15 @@
       }
     }
     clearInterval(timerHandle);
+    gameFinished = true;
+    updateWinText();
     winEl.style.display = "-webkit-box";
     winEl.style.display = "-webkit-flex";
     winEl.style.display = "flex";
+  }
+
+  function closeWin() {
+    winEl.style.display = "none";
   }
 
   function checkNow() {
@@ -316,7 +499,8 @@
         if (userGrid[r][c] !== 0 && userGrid[r][c] !== solution[r][c]) mistakes++;
       }
     }
-    statusEl.textContent = mistakes === 0 ? "Simdiye kadar dogru!" : (mistakes + " hata var");
+    lastCheckMistakes = mistakes;
+    renderStatus();
   }
 
   function makeNumBtn(v) {
@@ -342,12 +526,46 @@
 
   var eraseBtn = document.createElement("button");
   eraseBtn.id = "erasebtn";
-  eraseBtn.textContent = "Sil";
+  eraseBtn.setAttribute("data-i18n", "erase");
   eraseBtn.addEventListener("click", erase);
   numpadEl.appendChild(eraseBtn);
 
   document.getElementById("newgamebtn").addEventListener("click", newGame);
   document.getElementById("checkbtn").addEventListener("click", checkNow);
+  document.getElementById("winclose").addEventListener("click", closeWin);
+  document.getElementById("win").addEventListener("click", function (e) {
+    if (e.target === this) closeWin();
+  });
+
+  function makeLangHandler(lang) {
+    return function () { applyLang(lang); };
+  }
+  for (var li = 0; li < LANGS.length; li++) {
+    var lang = LANGS[li];
+    var lwrap = document.createElement("div");
+    lwrap.className = "cellbtn";
+    var lbtn = document.createElement("button");
+    lbtn.id = "lang-" + lang;
+    lbtn.textContent = lang.toUpperCase();
+    if (lang === currentLang) lbtn.className = "active";
+    lbtn.addEventListener("click", makeLangHandler(lang));
+    lwrap.appendChild(lbtn);
+    langrowEl.appendChild(lwrap);
+  }
+
+  function makeThemeHandler(id) {
+    return function () { applyTheme(id); };
+  }
+  for (var ti = 0; ti < THEMES.length; ti++) {
+    var th = THEMES[ti];
+    var swatch = document.createElement("button");
+    swatch.className = "swatch";
+    swatch.id = "swatch-" + th.id;
+    swatch.style.background = th.color;
+    swatch.textContent = th.id === currentTheme ? "✓" : "";
+    swatch.addEventListener("click", makeThemeHandler(th.id));
+    themerowEl.appendChild(swatch);
+  }
 
   var diffButtons = document.querySelectorAll("#diff button");
   function makeDiffHandler(btn, amount) {
@@ -368,6 +586,10 @@
 
   document.addEventListener("keydown", function (e) {
     var key = e.key || "";
+    if (gameFinished) {
+      if (key === "Escape" || key === "Enter" || key === " ") closeWin();
+      return;
+    }
     if (!selected && key.indexOf("Arrow") === 0) {
       selected = { r: 0, c: 0 };
       render();
@@ -383,6 +605,8 @@
     else if (key === "0" || key === "Backspace" || key === "Delete") { erase(); }
   });
 
+  applyTheme(currentTheme);
+  applyTranslations();
   newGame();
 })();
 </script>

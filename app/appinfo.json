@@ -1,6 +1,6 @@
 {
   "id": "com.okano.sudoku",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "vendor": "okano",
   "type": "web",
   "main": "index.html",
@@ -9,5 +9,6 @@
   "largeIcon": "largeIcon.png",
   "iconColor": "#10131a",
   "uiRevision": "2",
-  "resolution": "1920x1080"
+  "resolution": "1920x1080",
+  "requiredACG": []
 }
